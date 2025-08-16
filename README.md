@@ -1,27 +1,143 @@
-# RbacFrontend
+# RBAC Frontend - Angular Application
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.11.
+This is the frontend application for the Role-Based Access Control (RBAC) system built with Angular 17.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Authentication**: Login/Register with JWT token management
+- **Role-Based Access**: Different UI/routes based on user roles (Admin, Editor, Viewer)
+- **Content Management**: Create, edit, view, and manage content
+- **User Management**: Admin-only user and role management
+- **Route Guards**: Protected routes based on authentication and roles
+- **Responsive Design**: Bootstrap-based responsive UI
 
-## Code scaffolding
+## Prerequisites
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Node.js (version 18 or higher)
+- npm (comes with Node.js)
+- Angular CLI (will be installed globally)
 
-## Build
+## Setup Instructions
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### 1. Install Node.js
+Download and install from: https://nodejs.org/
 
-## Running unit tests
+### 2. Install Angular CLI globally
+```bash
+npm install -g @angular/cli
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### 3. Extract and navigate to project
+```bash
+# Extract the zip file
+# Navigate to project directory
+cd rbac-frontend
+```
 
-## Running end-to-end tests
+### 4. Install dependencies
+```bash
+npm install
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### 5. Update API URL
+Edit `src/environments/environment.ts` and `src/environments/environment.development.ts`:
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'https://localhost:7001/api'  // Update with your backend URL
+};
+```
 
-## Further help
+### 6. Run the application
+```bash
+npm start
+# or
+ng serve
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The application will be available at: http://localhost:4200
+
+## User Roles & Access
+
+### Admin
+- Full access to all features
+- Can manage users and assign roles
+- Can create, edit, delete, and publish content
+- Access to user management dashboard
+
+### Editor
+- Can create and edit content
+- Cannot manage users or roles
+- Cannot delete content or change publish status
+
+### Viewer
+- Read-only access to published content
+- Cannot create, edit, or delete content
+- Cannot access user management
+
+## Default Login Credentials
+
+```
+Admin: admin / Admin123!
+Editor: editor / Editor123!
+Viewer: viewer / Viewer123!
+```
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── components/          # UI Components
+│   │   ├── navbar/         # Navigation component
+│   │   ├── login/          # Login form
+│   │   ├── register/       # Registration form
+│   │   ├── dashboard/      # Main dashboard
+│   │   ├── content/        # Content management
+│   │   ├── users/          # User management (Admin only)
+│   │   └── unauthorized/   # Access denied page
+│   ├── services/           # Business logic services
+│   │   ├── auth.service.ts # Authentication service
+│   │   ├── content.service.ts # Content management service
+│   │   └── user.service.ts # User management service
+│   ├── guards/             # Route protection
+│   │   ├── auth.guard.ts   # Authentication guard
+│   │   └── role.guard.ts   # Role-based access guard
+│   ├── interceptors/       # HTTP interceptors
+│   │   └── auth.interceptor.ts # JWT token interceptor
+│   ├── models/             # TypeScript interfaces
+│   │   ├── auth.model.ts   # Authentication models
+│   │   └── content.model.ts # Content models
+│   └── app.routes.ts       # Application routing
+├── environments/           # Environment configurations
+└── styles.css             # Global styles
+```
+
+## Available Scripts
+
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm test` - Run unit tests
+- `npm run build:prod` - Build for production with optimizations
+
+## Troubleshooting
+
+### CORS Issues
+If you encounter CORS errors, ensure your backend API has CORS configured for `http://localhost:4200`
+
+### API Connection
+Verify the API URL in environment files matches your backend server
+
+### Bootstrap Styles
+If Bootstrap styles aren't loading, run:
+```bash
+npm install bootstrap bootstrap-icons
+```
+
+## Contributing
+
+1. Follow Angular style guide
+2. Use TypeScript strict mode
+3. Implement proper error handling
+4. Add appropriate comments for complex logic
+5. Test all role-based access scenarios

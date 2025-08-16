@@ -1,0 +1,41 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Login to RBAC System</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" formControlName="email" />
+        <div class="error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          <div *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</div>
+          <div *ngIf="loginForm.get('email')?.errors?.['email']">Invalid email format</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" formControlName="password" />
+        <div class="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password is required
+        </div>
+      </div>
+
+      <div class="error" *ngIf="loginError">{{ loginError }}</div>
+
+      <button type="submit" [disabled]="loginForm.invalid || isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <div class="demo-credentials">
+      <h4>Demo Credentials:</h4>
+      <p><strong>Admin:</strong> admin&#64;example.com / Admin123!</p>
+      <p><strong>Editor:</strong> editor&#64;example.com / Editor123!</p>
+      <p><strong>Viewer:</strong> viewer&#64;example.com / Viewer123!</p>
+    </div>
+
+    <p class="register-link">
+      Don’t have an account? <a (click)="goToRegister()">Register</a>
+    </p>
+  </div>
+</div>
